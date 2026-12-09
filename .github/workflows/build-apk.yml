@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'RepNivo_Upgraded_Android_Project.zip'
+      - 'RepNivo_Dark_Firebase_Android_Project.zip'
       - '.github/workflows/build-apk.yml'
 
 jobs:
@@ -24,7 +24,7 @@ jobs:
 
       - name: Extract RepNivo project
         run: |
-          unzip -q RepNivo_Upgraded_Android_Project.zip -d project
+          unzip -q RepNivo_Dark_Firebase_Android_Project.zip -d project
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
