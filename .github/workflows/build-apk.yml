@@ -1,7 +1,7 @@
 
 name: Build RepNivo APK
 
-on:
+'on':
   workflow_dispatch:
   push:
     paths:
@@ -25,7 +25,6 @@ jobs:
       - name: Extract Android project
         run: |
           unzip -q RepNivo_Dark_Firebase_Android_Project.zip -d project
-          find project -maxdepth 3 -name settings.gradle -o -name settings.gradle.kts
 
       - name: Add Firebase configuration
         env:
@@ -35,9 +34,9 @@ jobs:
           printf '%s' "$FIREBASE_JSON" > project/app/google-services.json
 
       - name: Set up Gradle
-      uses: gradle/actions/setup-gradle@v4
-      with:
-      gradle-version: '8.7'
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
 
       - name: Build APK
         working-directory: project
